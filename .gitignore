@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+frontend/.next/
+frontend/out/
+backend/bin/
+backend/tmp/
+
+# Environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+*.zip
+*.exe
+*.test
+coverage.out
