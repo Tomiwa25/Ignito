@@ -4,6 +4,7 @@ import Link from "next/link";
 import React, { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ProductCard } from "@/components/catalog/ProductCard";
+import { IntroReveal } from "@/components/home/IntroReveal";
 import { useStore } from "@/components/providers/StoreProvider";
 import { StudioArtwork } from "@/components/ui/StudioArtwork";
 import { formatMoney, priceForCurrency } from "@/lib/format";
@@ -32,6 +33,8 @@ export function HomeClient({ data }: { data: HomePayload }) {
 
   return (
     <main>
+      <IntroReveal />
+
       {/* 1. Full-Bleed Motion Hero */}
       <section className="relative min-h-[78vh] w-full overflow-hidden bg-[#141414] sm:min-h-[86vh]">
         <div className="absolute inset-0">
