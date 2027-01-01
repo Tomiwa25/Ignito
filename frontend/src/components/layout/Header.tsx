@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, ShoppingBag, User as UserIcon } from "lucide-react";
+import { IgnitoMark } from "@/components/ui/IgnitoMark";
 import { useStore } from "@/components/providers/StoreProvider";
 
 const NAV_LINKS = [
@@ -14,32 +16,41 @@ const NAV_LINKS = [
 ];
 
 export function Header() {
+  const pathname = usePathname();
   const { currency, setCurrency, cart, setCartOpen, navOpen, setNavOpen, user } =
     useStore();
 
   return (
     <header className="glass-header sticky top-0 z-40 w-full border-b border-[#E4E1DA]">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-3 sm:h-[72px] sm:px-6 lg:px-10">
-        {/* Left: Wordmark */}
+        {/* Left: Emblem Crest + Wordmark */}
         <Link
           href="/"
-          className="font-editorial shrink-0 text-[1.25rem] tracking-[0.18em] text-[#141414] sm:text-[1.7rem] sm:tracking-[0.22em]"
+          className="font-editorial inline-flex shrink-0 items-center gap-2 text-[1.2rem] tracking-[0.18em] text-[#141414] sm:gap-2.5 sm:text-[1.65rem] sm:tracking-[0.22em]"
           aria-label="IGNITO Home"
         >
-          IGNITO
+          <IgnitoMark tone="light" className="h-6 w-[16px] sm:h-7 sm:w-[19px]" />
+          <span>IGNITO</span>
         </Link>
 
         {/* Center: Desktop Editorial Nav */}
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-[11px] font-medium tracking-[0.16em] text-[#191919]/80 uppercase transition-colors hover:text-[#141414]"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const active = pathname === link.href;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`border-b py-1 text-[11px] font-medium tracking-[0.16em] uppercase transition-colors ${
+                  active
+                    ? "border-[#141414] text-[#141414]"
+                    : "border-transparent text-[#191919]/75 hover:text-[#141414]"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right: Utility Controls (engineered with explicit gaps for zero overlap at 320px+) */}
@@ -77,11 +88,11 @@ export function Header() {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            aria-label={`Open cart, ${cart.item_count} items`}
+            aria-label={`Open bag, ${cart.item_count} items`}
             className="flex h-11 items-center gap-1.5 rounded-full px-2.5 text-[11px] font-medium tracking-[0.12em] text-[#191919] uppercase transition-colors hover:bg-[#E4E1DA]/40"
           >
             <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
-            <span className="tabular-nums hidden sm:inline">Cart ({cart.item_count})</span>
+            <span className="tabular-nums hidden sm:inline">Bag ({cart.item_count})</span>
             <span className="tabular-nums sm:hidden">{cart.item_count}</span>
           </button>
 
