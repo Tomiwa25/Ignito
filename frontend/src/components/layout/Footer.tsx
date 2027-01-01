@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
+import { IgnitoMark } from "@/components/ui/IgnitoMark";
 import { api } from "@/lib/api";
 
 export function Footer() {
@@ -44,9 +45,10 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Link
               href="/"
-              className="font-editorial inline-block text-3xl font-light tracking-[0.26em] text-[#F8F7F4]"
+              className="font-editorial inline-flex items-center gap-3 text-3xl font-light tracking-[0.26em] text-[#F8F7F4]"
             >
-              IGNITO
+              <IgnitoMark tone="dark" className="h-10 w-[27px]" />
+              <span>IGNITO</span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-[#F8F7F4]/65">
               Sculptural fine jewelry forged in recycled 18k gold, sterling silver,

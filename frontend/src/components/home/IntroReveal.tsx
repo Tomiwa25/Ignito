@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import { IgnitoMark } from "@/components/ui/IgnitoMark";
 
 const TARGET = ["I", "G", "N", "I", "T", "O"];
 const GLYPHS = "IGNITORALEMSUV";
@@ -285,11 +286,12 @@ export function IntroReveal({
         <button
           type="button"
           onClick={() => goToSlide(0)}
-          className={`font-editorial text-xl tracking-[0.26em] text-[#F8F7F4] transition-opacity duration-500 ${
+          className={`font-editorial inline-flex items-center gap-2.5 text-xl tracking-[0.26em] text-[#F8F7F4] transition-opacity duration-500 ${
             activeSlide === 0 ? "pointer-events-none opacity-0" : "opacity-90 hover:opacity-100"
           }`}
         >
-          IGNITO
+          <IgnitoMark tone="dark" className="h-6 w-[16px]" />
+          <span>IGNITO</span>
         </button>
 
         <button
@@ -305,6 +307,12 @@ export function IntroReveal({
       <main className="relative z-10 mx-auto my-auto flex w-full max-w-[1160px] flex-col items-center py-6">
         {activeSlide === 0 ? (
           <div className="flex max-w-2xl flex-col items-center text-center">
+            <IgnitoMark
+              tone="dark"
+              className={`mb-5 h-16 w-[43px] drop-shadow-[0_0_24px_rgba(216,184,120,0.28)] transition-all duration-700 sm:h-20 sm:w-[54px] ${
+                assembled ? "scale-100 opacity-100" : "scale-90 opacity-60"
+              }`}
+            />
             <div
               aria-label="IGNITO"
               className="font-editorial flex items-center justify-center gap-3 text-[clamp(2.5rem,7vw,5.25rem)] font-bold tracking-[0.24em] select-none sm:gap-5"
