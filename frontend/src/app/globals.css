@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 @theme {
   --color-alabaster: #F8F7F4;
@@ -48,6 +48,41 @@ body {
   line-height: 0.96;
   letter-spacing: -0.02em;
   font-weight: 300;
+}
+
+.hero-title-plaque {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.7vw, 3.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.text-diamond-leaf {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 58%, #cfd8e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.45));
+}
+
+.text-gold-leaf {
+  background: linear-gradient(135deg, #fff4d2 0%, #ebd092 38%, #cfa557 72%, #f6e3b4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(0, 0, 0, 0.5));
+}
+
+.btn-gold-plaque {
+  background: linear-gradient(135deg, #f8ecc9 0%, #dfc07f 52%, #b99047 100%);
+  color: #141414;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+
+.btn-gold-plaque:hover {
+  background: linear-gradient(135deg, #fff5dc 0%, #ebd094 55%, #ca9f53 100%);
+  box-shadow: 0 8px 28px rgba(235, 208, 148, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .section-title {
